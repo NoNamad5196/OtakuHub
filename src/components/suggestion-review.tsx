@@ -6,7 +6,6 @@ import {
   Check,
   CheckCircle2,
   Clock,
-  Compass,
   Edit3,
   ExternalLink,
   Globe,
@@ -15,7 +14,6 @@ import {
   Loader2,
   MoreHorizontal,
   Plus,
-  Radio,
   RefreshCw,
   Sparkles,
   Ticket,
@@ -28,6 +26,7 @@ import { PageTop } from "@/components/dashboard-client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { formatDateRange } from "@/lib/date-utils";
 import { crawlSourceTypeLabels, eventTypeLabels } from "@/lib/event-labels";
 import type { CrawlRun, CrawlSource, EventSuggestion, Franchise } from "@/lib/types";
@@ -267,14 +266,14 @@ export function SuggestionReview({
               onClick={() => setTab(item.id)}
               className={`flex shrink-0 items-center gap-2.5 rounded-md px-3.5 py-2 font-sf text-xs font-bold tracking-wide transition-all ${
                 tab === item.id
-                  ? "border border-[var(--accent)] bg-[var(--accent)] text-[#070b18] shadow-[0_0_12px_var(--gold-glow)] font-black"
+                  ? "border border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)] shadow-[0_0_12px_var(--gold-glow)] font-black"
                   : "text-[var(--text-2)] hover:bg-muted hover:text-foreground"
               }`}
             >
               <span>{item.label}</span>
               <span
                 className={`rounded-full px-1.5 py-0.2 font-mono text-[10px] leading-4 ${
-                  tab === item.id ? "bg-[#070b18]/25 text-[#070b18] font-black" : "bg-muted text-[var(--text-3)]"
+                  tab === item.id ? "bg-[var(--accent-fg)]/25 text-[var(--accent-fg)] font-black" : "bg-muted text-[var(--text-3)]"
                 }`}
               >
                 {item.count}
@@ -433,7 +432,7 @@ function PipelinePanel({
                   style={{
                     backgroundColor: active ? stage.color : colorMix(stage.color, 0.12),
                     borderColor: colorMix(stage.color, 0.35),
-                    color: active ? "#070b18" : stage.color,
+                    color: active ? "var(--accent-fg)" : stage.color,
                     boxShadow: active ? `0 0 16px ${stage.color}` : "none",
                   }}
                 >
@@ -600,28 +599,44 @@ function SuggestionReviewCard({
           <div className="font-sf text-[10px] font-bold uppercase tracking-wider text-[var(--hologram)]">
             EDITING DESTINATION PARAMETERS // 일정 수정
           </div>
-          <Input
-            value={current.title}
-            onChange={(event) => onDraft("title", event.target.value)}
-            placeholder="일정명"
-            className="font-semibold"
-          />
+          <div className="space-y-1.5">
+            <Label htmlFor={`edit-suggestion-title-${suggestion.id}`}>일정명</Label>
+            <Input
+              id={`edit-suggestion-title-${suggestion.id}`}
+              value={current.title}
+              onChange={(event) => onDraft("title", event.target.value)}
+              placeholder="일정명"
+              className="font-semibold"
+            />
+          </div>
           <div className="grid gap-3 sm:grid-cols-3">
-            <Input
-              type="date"
-              value={current.startDate}
-              onChange={(event) => onDraft("startDate", event.target.value)}
-            />
-            <Input
-              type="date"
-              value={current.endDate}
-              onChange={(event) => onDraft("endDate", event.target.value)}
-            />
-            <Input
-              value={current.location}
-              placeholder="장소 / 위치"
-              onChange={(event) => onDraft("location", event.target.value)}
-            />
+            <div className="space-y-1.5">
+              <Label htmlFor={`edit-suggestion-start-${suggestion.id}`}>시작일</Label>
+              <Input
+                id={`edit-suggestion-start-${suggestion.id}`}
+                type="date"
+                value={current.startDate}
+                onChange={(event) => onDraft("startDate", event.target.value)}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor={`edit-suggestion-end-${suggestion.id}`}>종료일</Label>
+              <Input
+                id={`edit-suggestion-end-${suggestion.id}`}
+                type="date"
+                value={current.endDate}
+                onChange={(event) => onDraft("endDate", event.target.value)}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor={`edit-suggestion-location-${suggestion.id}`}>장소 / 위치</Label>
+              <Input
+                id={`edit-suggestion-location-${suggestion.id}`}
+                value={current.location}
+                placeholder="장소 / 위치"
+                onChange={(event) => onDraft("location", event.target.value)}
+              />
+            </div>
           </div>
           {(current.title !== suggestion.title ||
             current.startDate !== suggestion.startDate ||

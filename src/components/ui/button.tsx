@@ -9,9 +9,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "border border-[var(--accent)] bg-[var(--accent)] text-[#070b18] shadow-sm hover:bg-[var(--accent-hover)] hover:border-[var(--accent-hover)] hover:shadow-[0_0_14px_var(--gold-glow)] font-bold",
+          "border border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)] shadow-sm hover:bg-[var(--accent-hover)] hover:border-[var(--accent-hover)] hover:shadow-[0_0_14px_var(--gold-glow)] font-bold",
         destructive:
-          "border border-[var(--danger)] bg-[var(--danger)] text-white shadow-sm hover:brightness-110 hover:shadow-[0_0_12px_rgba(248,113,113,0.3)]",
+          "border border-[var(--danger)] bg-[var(--danger)] text-destructive-foreground shadow-sm hover:brightness-110 hover:shadow-[0_0_12px_rgba(248,113,113,0.3)]",
         outline:
           "border border-[var(--border-strong)] bg-card/90 text-foreground shadow-sm hover:border-[var(--hologram)] hover:text-[var(--hologram)] hover:bg-[var(--hologram-bg)] hover:shadow-[0_0_12px_var(--cyan-glow)]",
         secondary:

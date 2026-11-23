@@ -1,11 +1,9 @@
 "use client";
 
 import {
-  Archive,
   BarChart3,
   CheckCircle2,
   Clock,
-  Compass,
   Grid2X2,
   Inbox,
   List,
@@ -14,7 +12,6 @@ import {
   Plus,
   Search,
   Star,
-  Ticket,
   X,
 } from "lucide-react";
 import { useState } from "react";
@@ -22,6 +19,7 @@ import { PageTop } from "@/components/dashboard-client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import type { CollectionItem, Franchise, OtakuEvent } from "@/lib/types";
 
 type StatusTab = "all" | "wishlist" | "purchased" | "reserved";
@@ -202,18 +200,18 @@ export function CollectionManager({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex shrink-0 items-center gap-2 rounded-md px-3 py-1.5 font-sf text-xs font-bold tracking-wide transition-all ${
-                  activeTab === tab.id
-                    ? "border border-[var(--accent)] bg-[var(--accent)] text-[#070b18] shadow-[0_0_10px_var(--gold-glow)] font-black"
-                    : "text-[var(--text-2)] hover:bg-muted hover:text-foreground"
+              className={`flex shrink-0 items-center gap-2 rounded-md px-3 py-1.5 font-sf text-xs font-bold tracking-wide transition-all ${
+                activeTab === tab.id
+                  ? "border border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)] shadow-[0_0_10px_var(--gold-glow)] font-black"
+                  : "text-[var(--text-2)] hover:bg-muted hover:text-foreground"
+              }`}
+            >
+              <span>{tab.label}</span>
+              <span
+                className={`rounded-full px-1.5 font-mono text-[10px] leading-4 ${
+                  activeTab === tab.id ? "bg-[var(--accent-fg)]/20 text-[var(--accent-fg)] font-black" : "bg-muted text-[var(--text-3)]"
                 }`}
               >
-                <span>{tab.label}</span>
-                <span
-                  className={`rounded-full px-1.5 font-mono text-[10px] leading-4 ${
-                    activeTab === tab.id ? "bg-[#070b18]/20 text-[#070b18] font-black" : "bg-muted text-[var(--text-3)]"
-                  }`}
-                >
                   {counts[tab.id]}
                 </span>
               </button>
@@ -276,7 +274,7 @@ export function CollectionManager({
 
       {/* Add Cargo Modal */}
       {showAdd && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--backdrop-overlay)] p-4 backdrop-blur-md">
           <form action={submit} className="panel w-full max-w-md border border-[var(--border-strong)] bg-card p-6 shadow-2xl">
             <div className="mb-4 flex items-center justify-between border-b border-[var(--border)] pb-3">
               <div className="flex items-center gap-2">
@@ -294,40 +292,61 @@ export function CollectionManager({
               </button>
             </div>
             <div className="space-y-3.5">
-              <Input name="itemName" required placeholder="굿즈/아이템명" className="font-semibold" />
+              <div className="space-y-1.5">
+                <Label htmlFor="add-cargo-item-name">굿즈/아이템명</Label>
+                <Input id="add-cargo-item-name" name="itemName" required placeholder="굿즈/아이템명" className="font-semibold" />
+              </div>
               <div className="grid grid-cols-2 gap-3">
-                <Input name="price" type="number" min="0" defaultValue="0" placeholder="가격(KRW)" className="font-mono" />
+                <div className="space-y-1.5">
+                  <Label htmlFor="add-cargo-price">가격(KRW)</Label>
+                  <Input id="add-cargo-price" name="price" type="number" min="0" defaultValue="0" placeholder="가격(KRW)" className="font-mono" />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="add-cargo-state">보관 상태</Label>
+                  <select
+                    id="add-cargo-state"
+                    name="state"
+                    className="h-9.5 w-full rounded-md border border-[var(--border)] bg-input px-3 text-sm text-foreground outline-none transition focus:border-[var(--hologram)]"
+                  >
+                    <option value="wishlist">위시리스트</option>
+                    <option value="reserved">예약 중</option>
+                    <option value="bought">보관 완료</option>
+                  </select>
+                </div>
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="add-cargo-franchise">작품/프랜차이즈</Label>
                 <select
-                  name="state"
-                  className="h-9.5 rounded-md border border-[var(--border)] bg-input px-3 text-sm text-foreground outline-none transition focus:border-[var(--hologram)]"
+                  id="add-cargo-franchise"
+                  name="franchiseId"
+                  className="h-9.5 w-full rounded-md border border-[var(--border)] bg-input px-3 text-sm text-foreground outline-none transition focus:border-[var(--hologram)]"
                 >
-                  <option value="wishlist">위시리스트</option>
-                  <option value="reserved">예약 중</option>
-                  <option value="bought">보관 완료</option>
+                  {franchises.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.name}
+                    </option>
+                  ))}
                 </select>
               </div>
-              <select
-                name="franchiseId"
-                className="h-9.5 w-full rounded-md border border-[var(--border)] bg-input px-3 text-sm text-foreground outline-none transition focus:border-[var(--hologram)]"
-              >
-                {franchises.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.name}
-                  </option>
-                ))}
-              </select>
-              <select
-                name="eventId"
-                className="h-9.5 w-full rounded-md border border-[var(--border)] bg-input px-3 text-sm text-foreground outline-none transition focus:border-[var(--hologram)]"
-              >
-                <option value="">연결 일정 없음</option>
-                {events.map((event) => (
-                  <option key={event.id} value={event.id}>
-                    {event.title}
-                  </option>
-                ))}
-              </select>
-              <Input name="memo" placeholder="메모 / 발매처 / 특전" />
+              <div className="space-y-1.5">
+                <Label htmlFor="add-cargo-event">연결 일정</Label>
+                <select
+                  id="add-cargo-event"
+                  name="eventId"
+                  className="h-9.5 w-full rounded-md border border-[var(--border)] bg-input px-3 text-sm text-foreground outline-none transition focus:border-[var(--hologram)]"
+                >
+                  <option value="">연결 일정 없음</option>
+                  {events.map((event) => (
+                    <option key={event.id} value={event.id}>
+                      {event.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="add-cargo-memo">메모 / 특전</Label>
+                <Input id="add-cargo-memo" name="memo" placeholder="메모 / 발매처 / 특전" />
+              </div>
             </div>
             {error && <p className="mt-3 text-xs text-[var(--danger-text)]">{error}</p>}
             <div className="mt-5 flex justify-end gap-2 border-t border-[var(--border)] pt-3.5">
@@ -395,7 +414,7 @@ function IconButton({
       onClick={onClick}
       className={`border-l border-[var(--border)] px-3 py-2 transition first:border-l-0 ${
         active
-          ? "bg-[var(--accent)] text-[#070b18]"
+          ? "bg-[var(--accent)] text-[var(--accent-fg)]"
           : "text-[var(--text-3)] hover:bg-muted hover:text-foreground"
       }`}
     >

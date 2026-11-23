@@ -1,6 +1,6 @@
 "use client";
 
-import { Compass, Plus, Radio } from "lucide-react";
+import { Plus, Radio } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

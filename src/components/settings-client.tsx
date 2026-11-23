@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Cable,
   CalendarDays,
-  Compass,
   Download,
   Edit3,
   Gamepad2,
@@ -29,6 +28,7 @@ import { PageTop } from "@/components/dashboard-client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { categoryLabels } from "@/lib/event-labels";
 import type { DashboardData, Franchise, FranchiseCategory } from "@/lib/types";
 import { franchiseCategories } from "@/lib/types";
@@ -271,7 +271,7 @@ export function SettingsClient({
           subtitle="스타차트 승인 일정을 개인 외부 캘린더와 자동 동기화합니다."
         >
           <div className="flex flex-wrap items-center gap-4 border-b border-[var(--border)] p-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-white text-[#4285F4] shadow-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-card text-[#4285F4] shadow-sm">
               <CalendarDays className="h-5 w-5" />
             </div>
             <div className="min-w-0 flex-1">
@@ -404,36 +404,46 @@ export function SettingsClient({
           {addingGame && (
             <form action={addGame} className="grid gap-4 border-t border-[var(--border)] bg-muted/40 p-4">
               <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_170px_auto]">
-                <Input
-                  name="name"
-                  required
-                  value={gameName}
-                  onChange={(event) => setGameName(event.target.value)}
-                  placeholder="게임 또는 프랜차이즈명"
-                  className="font-semibold"
-                />
-                <select
-                  name="category"
-                  value={gameCategory}
-                  onChange={(event) => setGameCategory(event.target.value as FranchiseCategory)}
-                  className="h-9.5 rounded-md border border-[var(--border)] bg-input px-3 font-sf text-xs text-foreground outline-none transition focus:border-[var(--hologram)]"
-                >
-                  {franchiseCategories.map((category) => (
-                    <option key={category} value={category}>
-                      {categoryLabels[category]}
-                    </option>
-                  ))}
-                </select>
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => void lookupPalette(gameName.trim())}
-                  disabled={palettePending || gameName.trim().length < 2}
-                  className="h-9.5"
-                >
-                  {palettePending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
-                  팔레트 탐색
-                </Button>
+                <div className="space-y-1.5">
+                  <Label htmlFor="new-game-name">프랜차이즈명</Label>
+                  <Input
+                    id="new-game-name"
+                    name="name"
+                    required
+                    value={gameName}
+                    onChange={(event) => setGameName(event.target.value)}
+                    placeholder="게임 또는 프랜차이즈명"
+                    className="font-semibold"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="new-game-category">카테고리</Label>
+                  <select
+                    id="new-game-category"
+                    name="category"
+                    value={gameCategory}
+                    onChange={(event) => setGameCategory(event.target.value as FranchiseCategory)}
+                    className="h-9.5 w-full rounded-md border border-[var(--border)] bg-input px-3 font-sf text-xs text-foreground outline-none transition focus:border-[var(--hologram)]"
+                  >
+                    {franchiseCategories.map((category) => (
+                      <option key={category} value={category}>
+                        {categoryLabels[category]}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="flex items-end">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => void lookupPalette(gameName.trim())}
+                    disabled={palettePending || gameName.trim().length < 2}
+                    className="h-9.5 w-full lg:w-auto"
+                  >
+                    {palettePending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
+                    팔레트 탐색
+                  </Button>
+                </div>
               </div>
               <input type="hidden" name="colorCode" value={selectedColor} />
               <PalettePicker
@@ -615,7 +625,7 @@ function Toggle({ on, onChange }: { on: boolean; onChange: (value: boolean) => v
       }`}
     >
       <span
-        className={`h-4.5 w-4.5 rounded-full bg-white shadow-sm transition-transform ${
+        className={`h-4.5 w-4.5 rounded-full border border-[var(--border-strong)] bg-card shadow-sm transition-transform ${
           on ? "translate-x-5" : "translate-x-0"
         }`}
       />
@@ -638,7 +648,7 @@ function Pill({
       onClick={onClick}
       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-sf text-xs font-bold tracking-wide transition-all ${
         active
-          ? "border-[var(--accent)] bg-[var(--accent)] text-[#070b18] shadow-[0_0_10px_var(--gold-glow)] font-black"
+          ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)] shadow-[0_0_10px_var(--gold-glow)] font-black"
           : "border-[var(--border)] bg-card text-[var(--text-2)] hover:border-[var(--border-strong)] hover:bg-muted hover:text-foreground"
       }`}
     >

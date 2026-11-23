@@ -33,7 +33,7 @@ export function ActiveNavLink({
       className={cn(
         "inline-flex h-9 items-center gap-2 rounded-md border px-3 font-sf text-xs font-bold tracking-wide transition-all",
         active
-          ? "border-[var(--accent)] bg-[var(--accent)] text-[#070b18] shadow-[0_0_12px_var(--gold-glow)]"
+          ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)] shadow-[0_0_12px_var(--gold-glow)]"
           : "border-transparent text-muted-foreground hover:border-[var(--border)] hover:bg-secondary hover:text-foreground",
       )}
     >

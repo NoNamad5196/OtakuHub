@@ -10,9 +10,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Compass,
-  MapPin,
   Plus,
-  Radio,
   X,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -21,6 +19,7 @@ import { PageTop } from "@/components/dashboard-client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { formatDateRange, todayIso } from "@/lib/date-utils";
 import { eventTypeLabels } from "@/lib/event-labels";
 import type { EventType, Franchise, OtakuEvent } from "@/lib/types";
@@ -96,61 +95,65 @@ export function CalendarClient({
         title="은하 스타차트"
         description={`승인된 목적지 ${events.length}건 · AI 검수 파이프라인을 통과한 일정만 표시됩니다`}
         action={
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => calendarRef.current?.getApi().today()}
-              className="font-sf text-xs"
-            >
-              오늘 (TODAY)
-            </Button>
-            <div className="flex overflow-hidden rounded-md border border-[var(--border)] bg-card shadow-sm">
-              <button
-                type="button"
-                className="px-2.5 py-1.5 text-sm font-bold text-[var(--text-2)] transition hover:bg-muted hover:text-foreground"
-                onClick={() => calendarRef.current?.getApi().prev()}
-                aria-label="이전"
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => calendarRef.current?.getApi().today()}
+                className="font-sf text-xs"
               >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                className="border-l border-[var(--border)] px-2.5 py-1.5 text-sm font-bold text-[var(--text-2)] transition hover:bg-muted hover:text-foreground"
-                onClick={() => calendarRef.current?.getApi().next()}
-                aria-label="다음"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
+                오늘 (TODAY)
+              </Button>
+              <div className="flex overflow-hidden rounded-md border border-[var(--border)] bg-card shadow-sm">
+                <button
+                  type="button"
+                  className="px-2.5 py-1.5 text-sm font-bold text-[var(--text-2)] transition hover:bg-muted hover:text-foreground"
+                  onClick={() => calendarRef.current?.getApi().prev()}
+                  aria-label="이전"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  className="border-l border-[var(--border)] px-2.5 py-1.5 text-sm font-bold text-[var(--text-2)] transition hover:bg-muted hover:text-foreground"
+                  onClick={() => calendarRef.current?.getApi().next()}
+                  aria-label="다음"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
             </div>
-            <div className="flex overflow-hidden rounded-md border border-[var(--border)] bg-card shadow-sm">
-              <button
-                type="button"
-                className={`px-3 py-1.5 font-sf text-xs font-bold transition ${
-                  view === "dayGridMonth"
-                    ? "bg-[var(--accent)] text-[#070b18] font-black"
-                    : "text-[var(--text-3)] hover:bg-muted hover:text-foreground"
-                }`}
-                onClick={() => changeView("dayGridMonth")}
-              >
-                MONTH
-              </button>
-              <button
-                type="button"
-                className={`border-l border-[var(--border)] px-3 py-1.5 font-sf text-xs font-bold transition ${
-                  view === "timeGridWeek"
-                    ? "bg-[var(--accent)] text-[#070b18] font-black"
-                    : "text-[var(--text-3)] hover:bg-muted hover:text-foreground"
-                }`}
-                onClick={() => changeView("timeGridWeek")}
-              >
-                WEEK
-              </button>
+            <div className="flex items-center gap-2">
+              <div className="flex overflow-hidden rounded-md border border-[var(--border)] bg-card shadow-sm">
+                <button
+                  type="button"
+                  className={`px-3 py-1.5 font-sf text-xs font-bold transition ${
+                    view === "dayGridMonth"
+                      ? "bg-[var(--accent)] text-[var(--accent-fg)] font-black"
+                      : "text-[var(--text-3)] hover:bg-muted hover:text-foreground"
+                  }`}
+                  onClick={() => changeView("dayGridMonth")}
+                >
+                  MONTH
+                </button>
+                <button
+                  type="button"
+                  className={`border-l border-[var(--border)] px-3 py-1.5 font-sf text-xs font-bold transition ${
+                    view === "timeGridWeek"
+                      ? "bg-[var(--accent)] text-[var(--accent-fg)] font-black"
+                      : "text-[var(--text-3)] hover:bg-muted hover:text-foreground"
+                  }`}
+                  onClick={() => changeView("timeGridWeek")}
+                >
+                  WEEK
+                </button>
+              </div>
+              <Button size="sm" onClick={() => setAddOpen(true)} className="shadow-[0_0_12px_var(--gold-glow)]">
+                <Plus className="h-4 w-4" />
+                일정 등록
+              </Button>
             </div>
-            <Button size="sm" onClick={() => setAddOpen(true)} className="shadow-[0_0_12px_var(--gold-glow)]">
-              <Plus className="h-4 w-4" />
-              일정 등록
-            </Button>
           </div>
         }
       />
@@ -271,7 +274,7 @@ export function CalendarClient({
 
       {/* Add Destination Modal */}
       {addOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--backdrop-overlay)] p-4 backdrop-blur-md">
           <form action={submit} className="panel w-full max-w-lg border border-[var(--border-strong)] bg-card p-6 shadow-2xl">
             <div className="mb-4 flex items-center justify-between border-b border-[var(--border)] pb-3">
               <div className="flex items-center gap-2">
@@ -289,34 +292,54 @@ export function CalendarClient({
               </button>
             </div>
             <div className="grid gap-3.5">
-              <Input name="title" required placeholder="일정명" className="font-semibold" />
-              <div className="grid gap-3 sm:grid-cols-2">
-                <select
-                  name="franchiseId"
-                  className="h-9.5 rounded-md border border-[var(--border)] bg-input px-3 text-sm text-foreground outline-none transition focus:border-[var(--hologram)]"
-                >
-                  {franchises.map((franchise) => (
-                    <option key={franchise.id} value={franchise.id}>
-                      {franchise.name}
-                    </option>
-                  ))}
-                </select>
-                <select
-                  name="type"
-                  className="h-9.5 rounded-md border border-[var(--border)] bg-input px-3 text-sm text-foreground outline-none transition focus:border-[var(--hologram)]"
-                >
-                  {eventTypes.map((type) => (
-                    <option key={type} value={type}>
-                      {eventTypeLabels[type]}
-                    </option>
-                  ))}
-                </select>
+              <div className="space-y-1.5">
+                <Label htmlFor="add-dest-title">일정명</Label>
+                <Input id="add-dest-title" name="title" required placeholder="일정명" className="font-semibold" />
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
-                <Input name="startDate" type="date" required defaultValue={selectedDate} />
-                <Input name="endDate" type="date" />
+                <div className="space-y-1.5">
+                  <Label htmlFor="add-dest-franchise">작품/프랜차이즈</Label>
+                  <select
+                    id="add-dest-franchise"
+                    name="franchiseId"
+                    className="h-9.5 w-full rounded-md border border-[var(--border)] bg-input px-3 text-sm text-foreground outline-none transition focus:border-[var(--hologram)]"
+                  >
+                    {franchises.map((franchise) => (
+                      <option key={franchise.id} value={franchise.id}>
+                        {franchise.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="add-dest-type">이벤트 유형</Label>
+                  <select
+                    id="add-dest-type"
+                    name="type"
+                    className="h-9.5 w-full rounded-md border border-[var(--border)] bg-input px-3 text-sm text-foreground outline-none transition focus:border-[var(--hologram)]"
+                  >
+                    {eventTypes.map((type) => (
+                      <option key={type} value={type}>
+                        {eventTypeLabels[type]}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
-              <Input name="location" placeholder="장소 또는 온라인 채널" />
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <Label htmlFor="add-dest-start-date">시작일</Label>
+                  <Input id="add-dest-start-date" name="startDate" type="date" required defaultValue={selectedDate} />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="add-dest-end-date">종료일</Label>
+                  <Input id="add-dest-end-date" name="endDate" type="date" />
+                </div>
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="add-dest-location">장소 또는 온라인 채널</Label>
+                <Input id="add-dest-location" name="location" placeholder="장소 또는 온라인 채널" />
+              </div>
             </div>
             {error && <p className="mt-3 text-xs text-[var(--danger-text)]">{error}</p>}
             <div className="mt-5 flex justify-end gap-2 border-t border-[var(--border)] pt-3.5">
@@ -349,7 +372,7 @@ function FilterPill({
       onClick={onClick}
       className={`rounded-full border px-3 py-1 font-sf text-xs font-bold tracking-wide transition-all ${
         active
-          ? "border-[var(--accent)] bg-[var(--accent)] text-[#070b18] shadow-[0_0_10px_var(--gold-glow)] font-black"
+          ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)] shadow-[0_0_10px_var(--gold-glow)] font-black"
           : "border-[var(--border)] bg-card text-[var(--text-2)] hover:border-[var(--border-strong)] hover:bg-muted hover:text-foreground"
       }`}
     >

@@ -15,6 +15,7 @@
   --accent-hover: #8c641f;
   --accent-bg: rgba(184, 147, 69, 0.12);
   --accent-text: #7a5813;
+  --accent-fg: #ffffff;
   --hologram: #0284c7;
   --hologram-bg: rgba(2, 132, 199, 0.1);
   --hologram-text: #0369a1;
@@ -30,6 +31,8 @@
   --danger: #dc2626;
   --danger-bg: rgba(220, 38, 38, 0.1);
   --danger-text: #b91c1c;
+  --danger-fg: #ffffff;
+  --backdrop-overlay: rgba(15, 23, 42, 0.38);
   --sidebar-bg: #eae5d8;
   --sidebar-hover: rgba(184, 147, 69, 0.14);
   --sidebar-active: rgba(184, 147, 69, 0.22);
@@ -55,6 +58,7 @@ html[data-theme="dark"] {
   --accent-hover: #f2d694;
   --accent-bg: rgba(223, 185, 109, 0.14);
   --accent-text: #f2d694;
+  --accent-fg: #070b18;
   --hologram: #5ce1ff;
   --hologram-bg: rgba(92, 225, 255, 0.12);
   --hologram-text: #5ce1ff;
@@ -70,6 +74,8 @@ html[data-theme="dark"] {
   --danger: #f87171;
   --danger-bg: rgba(248, 113, 113, 0.14);
   --danger-text: #fca5a5;
+  --danger-fg: #070b18;
+  --backdrop-overlay: rgba(3, 7, 18, 0.72);
   --sidebar-bg: #060914;
   --sidebar-hover: rgba(92, 225, 255, 0.08);
   --sidebar-active: rgba(223, 185, 109, 0.18);
@@ -92,7 +98,7 @@ html[data-theme="dark"] {
   --color-popover: var(--surface);
   --color-popover-foreground: var(--text-1);
   --color-primary: var(--accent);
-  --color-primary-foreground: #070b18;
+  --color-primary-foreground: var(--accent-fg);
   --color-secondary: var(--accent-bg);
   --color-secondary-foreground: var(--accent-text);
   --color-muted: var(--surface-raised);
@@ -100,7 +106,7 @@ html[data-theme="dark"] {
   --color-accent: var(--accent-bg);
   --color-accent-foreground: var(--accent-text);
   --color-destructive: var(--danger);
-  --color-destructive-foreground: #ffffff;
+  --color-destructive-foreground: var(--danger-fg);
   --color-border: var(--border);
   --color-input: var(--surface);
   --color-ring: var(--hologram);
@@ -132,6 +138,21 @@ body {
   background-color: var(--bg);
   color: var(--text-1);
   font-feature-settings: "tnum" 1;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+label,
+.break-keep {
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 /* Cosmic starfield backdrop for dark mode */
@@ -377,6 +398,22 @@ select:focus-visible {
   color: var(--text-1);
 }
 
+html[data-theme="light"] .fc {
+  --fc-today-bg-color: rgba(163, 122, 44, 0.14);
+}
+
+html[data-theme="light"] .fc .fc-day-today {
+  background-color: rgba(163, 122, 44, 0.14) !important;
+}
+
+html[data-theme="dark"] .fc {
+  --fc-today-bg-color: rgba(92, 225, 255, 0.08);
+}
+
+html[data-theme="dark"] .fc .fc-day-today {
+  background-color: rgba(92, 225, 255, 0.08) !important;
+}
+
 .fc .fc-toolbar-title {
   font-family: var(--font-sf);
   font-size: 1rem;
@@ -405,7 +442,7 @@ select:focus-visible {
 .fc .fc-button:hover {
   background: var(--accent);
   border-color: var(--accent);
-  color: #070b18;
+  color: var(--accent-fg);
   box-shadow: 0 0 12px var(--gold-glow);
 }
 
@@ -446,4 +483,100 @@ select:focus-visible {
 .fc .fc-daygrid-event:hover {
   transform: translateY(-1px);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.fc .fc-popover {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  z-index: 40;
+}
+
+.fc .fc-more-popover {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+}
+
+.fc .fc-popover-header {
+  background: var(--surface-raised);
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-sf);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-1);
+}
+
+.fc .fc-popover-title {
+  font-family: var(--font-sf);
+  color: var(--text-1);
+}
+
+.fc .fc-popover-body {
+  background: var(--surface);
+  padding: 8px;
+  color: var(--text-1);
+}
+
+.fc .fc-popover-close {
+  color: var(--text-2);
+  opacity: 0.75;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.fc .fc-popover-close:hover {
+  opacity: 1;
+  color: var(--text-1);
+}
+
+.fc .fc-timegrid-slot {
+  border-color: var(--border);
+  height: 2.25rem;
+}
+
+.fc .fc-timegrid-slot-minor {
+  border-color: var(--border);
+  border-top-style: dotted;
+  opacity: 0.6;
+}
+
+.fc .fc-timegrid-slot-label,
+.fc .fc-timegrid-axis {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-3);
+  vertical-align: middle;
+}
+
+.fc .fc-timegrid-axis-frame {
+  font-family: var(--font-mono);
+  color: var(--text-3);
+}
+
+.fc .fc-timegrid-now-indicator-line {
+  border-color: var(--hologram);
+  border-width: 2px;
+  box-shadow: 0 0 8px var(--cyan-glow);
+}
+
+.fc .fc-timegrid-now-indicator-arrow {
+  border-color: var(--hologram);
+}
+
+.fc-event,
+.fc-daygrid-event,
+.fc-timegrid-event {
+  color: #070b18 !important;
+  font-weight: 700;
+}
+
+.fc-daygrid-event .fc-event-title,
+.fc-daygrid-event .fc-event-time,
+.fc-timegrid-event .fc-event-title,
+.fc-timegrid-event .fc-event-time,
+.fc-timegrid-event .fc-event-main {
+  color: #070b18 !important;
+  font-weight: 700;
 }

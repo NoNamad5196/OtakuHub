@@ -7,18 +7,16 @@ import {
   Compass,
   LayoutDashboard,
   LayoutGrid,
-  LogOut,
   Menu,
   Package,
   Plus,
   Radio,
   Settings,
-  Sparkles,
   X,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AppLauncher } from "@/components/app-launcher";
 import { AuthButton } from "@/components/auth-button";
 import { Badge } from "@/components/ui/badge";
@@ -68,6 +66,18 @@ export function AppShell({
   pendingSuggestionCount: number;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("/api/auth/session")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.user?.email) {
+          setUserEmail(data.user.email);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <div className="flex h-screen overflow-hidden bg-background text-foreground">
@@ -86,7 +96,7 @@ export function AppShell({
         <button
           type="button"
           aria-label="내비게이션 배경 닫기"
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm transition-opacity lg:hidden"
+          className="fixed inset-0 z-40 bg-[var(--backdrop-overlay)] backdrop-blur-sm transition-opacity lg:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}
@@ -102,6 +112,7 @@ export function AppShell({
           franchises={franchises}
           pendingSuggestionCount={pendingSuggestionCount}
           onNavigate={() => setMobileOpen(false)}
+          userEmail={userEmail}
         />
       </aside>
 
@@ -117,10 +128,12 @@ function SidebarContent({
   franchises,
   pendingSuggestionCount,
   onNavigate,
+  userEmail,
 }: {
   franchises: Franchise[];
   pendingSuggestionCount: number;
   onNavigate: () => void;
+  userEmail?: string | null;
 }) {
   const pathname = usePathname();
   const [gamesOpen, setGamesOpen] = useState(true);
@@ -301,14 +314,24 @@ function SidebarContent({
 
         {/* Passenger Profile */}
         <div className="flex items-center gap-2.5 rounded-md border border-[var(--sidebar-border)] bg-[var(--surface)]/50 p-2">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--accent)] bg-[var(--accent-bg)] font-sf text-xs font-bold text-[var(--accent-text)] shadow-[0_0_8px_var(--gold-glow)]">
-            N
+          <div
+            className={cn(
+              "flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-sf text-xs font-bold",
+              userEmail
+                ? "border border-[var(--accent)] bg-[var(--accent-bg)] text-[var(--accent-text)] shadow-[0_0_8px_var(--gold-glow)]"
+                : "border border-[var(--sidebar-border)] bg-muted text-[var(--text-3)]",
+            )}
+          >
+            {userEmail ? userEmail.charAt(0).toUpperCase() : "G"}
           </div>
           <div className="min-w-0 flex-1">
-            <div className="truncate font-sf text-xs font-bold text-foreground">NoNamad5196</div>
-            <div className="font-mono text-[10px] text-[var(--sidebar-muted)]">PASSENGER // BETA</div>
+            <div className="truncate font-sf text-xs font-bold text-foreground">
+              {userEmail ? userEmail.split("@")[0] : "게스트 승객"}
+            </div>
+            <div className="font-mono text-[10px] text-[var(--sidebar-muted)]">
+              {userEmail ? "PASSENGER // VERIFIED" : "GUEST // DEMO PASS"}
+            </div>
           </div>
-          <LogOut className="h-3.5 w-3.5 text-[var(--sidebar-muted)]" />
         </div>
 
         <div className="mt-2">

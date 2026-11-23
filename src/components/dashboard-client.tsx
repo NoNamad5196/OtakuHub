@@ -14,7 +14,6 @@ import {
   RefreshCw,
   Sparkles,
   Star,
-  Ticket,
   X,
 } from "lucide-react";
 import Link from "next/link";
@@ -111,7 +110,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
               <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--accent)] bg-[var(--accent-bg)] text-[var(--accent-text)] shadow-[0_0_15px_var(--gold-glow)]">
                 <Compass className="h-6 w-6 animate-pulse" />
                 <span className="absolute -bottom-1 -right-1 flex h-3 w-3 items-center justify-center rounded-full bg-[var(--hologram)] shadow-[0_0_8px_var(--cyan-glow)]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#070b18]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-fg)]" />
                 </span>
               </div>
               <div className="min-w-0">
